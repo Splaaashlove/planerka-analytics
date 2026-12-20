@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114"><title>Планёрка — командная аналитика</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+<div class="shell">
+<header><a class="brand" href="#"><span>ПЛАНЁРКА<small>КОМАНДНАЯ АНАЛИТИКА</small></span></a><span class="edition">БАРНАУЛ · СВОДКА ПО ПОКАЗАТЕЛЯМ</span></header>
+<main>
+<div class="eyebrow"><i></i> ИНСТРУМЕНТ КОМАНДЫ</div>
+<h1>Посмотрите на результаты<br><br><em>за несколько минут.</em></h1>
+<p class="intro">Загрузите статистику и получите сводку по магазинам и сотрудникам. Данные обрабатываются прямо в браузере.</p>
+<section class="panel">
+<div class="section-head"><div><span class="step">01</span><h2>Исходные файлы</h2></div><span class="muted">Локальная обработка · файлы никуда не отправляются</span></div>
+<div class="upload-grid">
+<label class="upload" for="stores"><span class="upload-icon">↥</span><b>Статистика магазинов</b><small>Excel .xls или .xlsx</small><span class="file-name" id="stores-name">Выберите файл</span><input id="stores" type="file" accept=".xls,.xlsx"></label>
+<label class="upload" for="employees"><span class="upload-icon">↥</span><b>Статистика сотрудников</b><small>Excel .xls или .xlsx</small><span class="file-name" id="employees-name">Выберите файл</span><input id="employees" type="file" accept=".xls,.xlsx"></label>
+</div>
+
+</section>
+<section class="panel team-panel">
+<div class="section-head"><div><span class="step">02</span><h2>Команда и город</h2></div><span class="counter"><strong id="count">0</strong> / 12 участников</span></div>
+<div class="settings-grid"><label>Город<input id="city" value="Барнаул" placeholder="Например, Барнаул"></label><label>Магазины<input id="stores-list" value="Барнаул, Барнаул 2" placeholder="Названия через запятую"></label></div>
+<div class="cover-fields"><div class="subsection-title">Титульный слайд</div><div class="settings-grid"><label>Тема<input id="cover-theme" value="Итоги второй недели" placeholder="Тема конференции"></label><label>Дата<input id="cover-date" value="14 декабря 2026" placeholder="Например, 14 декабря 2026"></label><label>Неделя<input id="cover-week" type="number" min="1" max="53" value="2"></label></div><label class="notes-label">Важные моменты — слайд 9<textarea id="important-notes" rows="3" placeholder="До трёх строк: заголовок — пояснение"></textarea></label><div class="notes-grid"><label class="notes-label">Задачи прошедшей недели — слайд 3<textarea id="tasks-last" rows="4" placeholder="Одна задача с новой строки"></textarea></label><label class="notes-label">Задачи на следующую неделю — слайд 10<textarea id="tasks-next" rows="4" placeholder="Одна задача с новой строки"></textarea></label></div></div>
+<div class="team-note">Команда заполняется из таблицы сотрудников. Должности можно изменить перед выгрузкой.</div>
+<div id="team-list" class="team-list"></div>
+<button class="add-button" id="add">＋ <span>Добавить сотрудника</span></button>
+</section>
+<section id="results" class="results" hidden></section>
+<div class="actions"><div id="status" class="status">Выберите обе таблицы, чтобы начать.</div><button id="build" class="primary" disabled>Сформировать отчёт <span>↗</span></button></div>
+</main>
+<footer><span>ВНУТРЕННИЙ ИНСТРУМЕНТ</span><span>КОМАНДНАЯ АНАЛИТИКА · 2026</span></footer>
+</div>
+<script src="app.js?v=conference-export"></script>
+</body></html>
